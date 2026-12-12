@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fix a problem · Retrovision</title>
+<meta name="description" content="Step-by-step fixes for each message Retrovision can show: server offline, away from home, no network, no signal.">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<nav><a class="brand" href="./"><img src="icon.png" width="34" height="34" alt="">RETROVISION</a><a href="packs.html">Packs</a><a href="support.html" class="on">Help</a><a href="privacy.html">Privacy</a></nav>
+<div class="eb">Help</div>
+<h1>Fix a problem</h1>
+<p>Each message in Retrovision has a section here. The app's <b>How to fix this</b> button brings you to the right one. While a message shows, Retrovision keeps checking and plays again by itself as soon as the problem is gone. Nothing you set up is lost.</p>
+
+<h2 id="plex-remote">Plex: "isn't open to the internet"</h2>
+<p>You're away from home (on mobile data or someone else's Wi-Fi), and your Plex server only works inside your home.</p>
+<ol>
+<li>On the computer that runs Plex, open Plex in a browser and sign in.</li>
+<li>Go to <b>Settings → Remote Access</b> (under your server's name) and press <b>Enable Remote Access</b>.</li>
+<li>Wait until it says <b>Fully accessible outside your network</b>.</li>
+<li>Plex asks for a <b>Plex Pass</b> (on the server owner's account or yours) for apps like Retrovision to play away from home.</li>
+</ol>
+<p>Don't need it away from home? Nothing to do: at home on Wi-Fi it plays again by itself.</p>
+
+<h2 id="plex-blocked">Plex: "can't be reached from outside"</h2>
+<p>Remote Access is on, but your internet router blocks it.</p>
+<ol>
+<li>In Plex: <b>Settings → Remote Access</b>. If it says <b>Not available outside your network</b>, tick <b>Manually specify public port</b>, enter <b>32400</b> and press Apply.</li>
+<li>On your router, forward port 32400 to the computer that runs Plex (your router's app or page calls it "port forwarding"). Some routers do this by themselves when UPnP is on.</li>
+<li>Some internet providers don't allow this at all. Then use a private network such as Tailscale, and add its address in Plex under <b>Settings → Network → Custom server access URLs</b>.</li>
+</ol>
+
+<h2 id="plex-off">Plex: "Is it on, with Plex Media Server running?"</h2>
+<ol>
+<li>Check that the computer running Plex is on and not asleep. Set it to never sleep if it's your Plex server.</li>
+<li>Check that Plex Media Server is running on it (its icon in the menu bar or taskbar).</li>
+<li>If the videos are on an external drive, check it's plugged in and awake.</li>
+</ol>
+
+<h2 id="jellyfin-off">Jellyfin: "Is it on, with Jellyfin running?"</h2>
+<ol>
+<li>Check that the computer running Jellyfin is on, awake and connected to your network.</li>
+<li>Open Jellyfin in a browser on that computer to check it's running.</li>
+<li>Away from home: Jellyfin only works outside your home if you set that up yourself (for example with Tailscale). At home on Wi-Fi it plays again by itself.</li>
+</ol>
+
+<h2 id="channel-server">Channel server (Tunarr, ErsatzTV)</h2>
+<ol>
+<li>Check that the computer running your channel server is on and awake.</li>
+<li>Away from home: add an <b>away-from-home address</b> to the source in <b>Settings → Sources</b> (for example a Tailscale address).</li>
+</ol>
+
+<h2 id="playlist">Playlist: "isn't answering"</h2>
+<p>The server the channel list comes from isn't answering. It's usually back within minutes. If it stays down for days, the list may have moved: ask whoever gave you the link for the new one.</p>
+
+<h2 id="no-network">NO NETWORK</h2>
+<p>Your phone or TV isn't connected to the internet. Check Wi-Fi (or mobile data) is on and working in another app. Retrovision plays again as soon as the connection is back.</p>
+
+<h2 id="no-signal">NO SIGNAL</h2>
+<p>Only this channel isn't playing; others still work. Retrovision skips it while you flip and checks it again every few minutes. On Plex or Jellyfin, a single broken episode can do this: <b>Options → Problem with this episode → Don't air it again</b>.</p>
+
+<h2 id="report">Still stuck? Send us a report</h2>
+<p>In Retrovision: <b>Settings → Help → Report a problem</b>. On a phone it opens your email with the app's log included. On a TV it shows a code to scan with your phone. The report has no passwords, sign-in tokens or addresses, and nothing is sent until you press Send.</p>
+<p>Or write to <a href="mailto:niveum.dev@gmail.com">niveum.dev@gmail.com</a>.</p>
+
+<footer>Retrovision doesn't sell or host any channels or video. It plays what you already have, plus public-domain classics.
+· <a href="privacy.html">Privacy</a> · <a href="support.html">Help</a></footer>
+</main>
+</body>
+</html>
