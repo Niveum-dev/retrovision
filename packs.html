@@ -26,25 +26,24 @@
 <script>
   // Each pack = a file in packs/ ({name, about, url, guide?, edits?}). The button opens Retrovision with
   // retrotv://add?pack=<that file>, so a fix to the file (a dead stream, a new channel) reaches new adds with no app update.
-  var PACKS = ["puerto-rico"];
+  // The list of packs is packs/index.json (docs/channel-packs.md: how to add, update or remove one).
   var box = document.getElementById("packs");
   function toast(t) { var e = document.getElementById("toast"); e.textContent = t; e.style.display = "block"; setTimeout(function () { e.style.display = "none"; }, 2000); }
-  PACKS.forEach(function (id) {
+  fetch("packs/index.json").then(function (r) { return r.json(); }).then(function (ids) { ids.forEach(function (id, i) {
     var file = new URL("packs/" + id + ".json", location.href).href;
+    var el = document.createElement("section"); el.className = "pack"; box.appendChild(el);  // kept in the index's order
     fetch(file).then(function (r) { return r.json(); }).then(function (p) {
-      var el = document.createElement("section"); el.className = "pack";
       var extra = p.edits && p.edits.add && p.edits.add.length ? " Plus " + p.edits.add.map(function (a) { return a.name; }).join(", ") + "." : "";
       el.innerHTML = "<h2></h2><p></p><div class='row'><a class='btn go'>+ Add to Retrovision</a><button class='btn'>Copy link</button></div>";
-      el.querySelector("h2").textContent = p.name;
+      el.querySelector("h2").textContent = (p.emoji ? p.emoji + "  " : "") + p.name;
       el.querySelector("p").textContent = (p.about || "") + extra;
       el.querySelector("a").href = "retrotv://add?pack=" + encodeURIComponent(file);
       el.querySelector("button").onclick = function () {
         (navigator.clipboard ? navigator.clipboard.writeText(p.url) : Promise.reject()).then(function () { toast("Playlist link copied"); },
           function () { prompt("Playlist URL", p.url); });
       };
-      box.appendChild(el);
     });
-  });
+  }); });
 </script>
 </body>
 </html>
