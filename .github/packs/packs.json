@@ -103,7 +103,7 @@
           "Salvacion TV",
           "Triunfo 96.9 FM",
           "WCLO 50.1",
-          "WELU 8.1",
+          "WELU",
           "EBN Television",
           "Pura Palabra"
         ],
@@ -132,6 +132,9 @@
         "MAS TV · WXWZ 23.1": "23.1",
         "WCLO 50.1": "50.1",
         "WAPA 2 · 4.2": "4.2"
+      },
+      "logos": {
+        "WAPA-TV": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/WAPA-TV_logo.svg/250px-WAPA-TV_logo.svg.png"
       }
     },
     {

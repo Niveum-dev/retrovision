@@ -319,7 +319,10 @@ def playlist(p, keep, guide):
         print("⚠ %s: no category in packs.json's groups, General used: %s" % (p["id"], ", ".join(missing)))
     rename = p.get("names", {})  # also on the daily refresh, which reads the names back from the playlist
     keep = numbered(p, [(rename.get(c[0], c[0]),) + tuple(c[1:]) for c in keep])
+    logos = {fold(k): v for k, v in p.get("logos", {}).items()}  # a logo the lists have wrong or unreadable on black
     for name, head, extra, url, num in keep:
+        if fold(name) in logos:
+            head = re.sub(r'tvg-logo="[^"]*"', 'tvg-logo="%s"' % logos[fold(name)], head)
         head = re.sub(r'\s(group-title|tvg-chno)="[^"]*"', "", head) + (' tvg-chno="%s"' % num if num else "") + ' group-title="%s"' % tab.get(fold(name), "General")
         lines += [head + "," + shown(name, url)] + extra + [url]
     return "\n".join(lines) + "\n"
