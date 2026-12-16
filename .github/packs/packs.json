@@ -18,11 +18,14 @@
           "TeleOnce",
           "WXWZ-LD 23.1",
           "Boricua TV",
+          "Radio Isla TV",
           "Buena TV",
           "CAtv",
           "La-X",
           "The Retro Channel",
           "WIMN-TV",
+          "Telenorte",
+          "DeFiance Media",
           "Candelita TV",
           "CDM Internacional",
           "Faro de Santidad TV",
@@ -31,7 +34,9 @@
           "Salvacion TV",
           "Triunfo 96.9 FM",
           "WCLO 50.1",
-          "WELU 8.1"
+          "WELU 8.1",
+          "EBN Television WIDP",
+          "Pura Palabra"
         ]
       },
       "add": [
@@ -53,7 +58,8 @@
         "WKAQ-TV 2.2": "Punto 2 · WKAQ 2.2",
         "WAPA-TV 4.1": "WAPA-TV",
         "WAPA-TV 4.2": "WAPA 2 · 4.2",
-        "WXWZ-LD 23.1": "MAS TV · WXWZ 23.1"
+        "WXWZ-LD 23.1": "MAS TV · WXWZ 23.1",
+        "EBN Television WIDP": "EBN Television"
       },
       "first": [
         "Telemundo",
@@ -63,7 +69,7 @@
         "Punto 2",
         "WAPA 2"
       ],
-      "keep": "^WAPA|^WIPR",
+      "keep": "^WAPA|^WIPR|^EBN",
       "country": "PR",
       "groups": {
         "General": [
@@ -74,14 +80,14 @@
           "Punto 2 · WKAQ 2.2",
           "MAS TV · WXWZ 23.1",
           "Boricua TV",
-          "CAtv"
+          "CAtv",
+          "Telenorte"
         ],
         "Sports": [
           "WAPA 2 · 4.2"
         ],
         "Entertainment": [
-          "Buena TV",
-          "WIMN-TV"
+          "Buena TV"
         ],
         "Music": [
           "La-X",
@@ -96,9 +102,23 @@
           "Salvacion TV",
           "Triunfo 96.9 FM",
           "WCLO 50.1",
-          "WELU 8.1"
+          "WELU 8.1",
+          "EBN Television",
+          "Pura Palabra"
+        ],
+        "News": [
+          "Radio Isla TV"
+        ],
+        "Business": [
+          "DeFiance Media"
+        ],
+        "Travel": [
+          "WIMN-TV"
         ]
-      }
+      },
+      "anyway": [
+        "DeFiance Media"
+      ]
     },
     {
       "id": "usa",

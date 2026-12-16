@@ -27,6 +27,11 @@ SEEN = json.load(open(SEEN_FILE)) if os.path.exists(SEEN_FILE) else {}
 WEB = re.compile(r"youtube\.com|youtu\.be|dailymotion\.com|twitch\.tv")
 
 
+LABEL = {}  # stream address -> what its list says after the name, "(1080p) [Not 24/7]": shown in the app (owner, 2026-12-16)
+HEIGHT = {}  # stream address -> its best picture, read while testing it, for lists that don't say
+PARTTIME = set()  # channels their list marks "[Not 24/7]": silence proves nothing
+
+
 def get(url, n=4096, timeout=8):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Retrovision pack check)"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -51,6 +56,18 @@ def clean(name):  # iptv-org adds "(1080p) [Geo-blocked]"; Free-TV adds Ⓖ Ⓨ 
     return re.sub(r"\s*(\(\d+p\)|\[[^\]]*\]|[ⒼⓎⓈ]|\bGEO$)", "", name).strip()
 
 
+def details(name):
+    """What clean() takes off, in iptv-org's own words: "(1080p) [Not 24/7]"."""
+    return " ".join(re.findall(r"\(\d+p\)|\[[^\]]*\]", name) + (["[Geo-blocked]"] if re.search(r"Ⓖ|\bGEO$", name) else []))
+
+
+def shown(name, url):
+    d = LABEL.get(url, "")
+    if not re.search(r"\(\d+p\)", d) and HEIGHT.get(url):
+        d = ("(%dp) %s" % (HEIGHT[url], d)).strip()
+    return (name + " " + d).strip()
+
+
 def regional(name):
     return bool(re.search(r"Ⓖ|\[Geo-blocked\]|\bGEO$", name))
 
@@ -63,12 +80,17 @@ def channels(url):
         if line.startswith("#EXTINF"):
             head, _, name = line.rpartition(",")
             name, geo = name.strip(), regional(name.strip())
+            if "[Not 24/7]" in name:
+                PARTTIME.add(fold(clean(name)))
             # the lists we mix number and group their channels differently: ours are in packs.json (groups)
+            label = details(name)
             cur = [clean(name), re.sub(r'\s(tvg-chno|group-title|tvg-country)="[^"]*"', "", head), []]
         elif cur and line.startswith("#EXT"):
             cur[2].append(line)
         elif cur and line.startswith("http"):
             out.append((cur[0], cur[1], cur[2], line))
+            if len(label) > len(LABEL.get(line, "")):
+                LABEL[line] = label
             if geo:
                 REGION.add(line)
             cur = None
@@ -91,6 +113,9 @@ def once(url):
         for _ in range(3):  # the list of qualities, then the list of pieces, then a piece of video: each must be there
             if "#EXTM3U" not in body:
                 break
+            sizes = [int(h) for h in re.findall(r"RESOLUTION=\d+x(\d+)", body)]
+            if sizes:
+                HEIGHT[url] = max(sizes)
             parts = [l.strip() for l in body.splitlines() if l.strip() and not l.startswith("#")]
             if not parts:
                 return "no"
@@ -106,12 +131,12 @@ def once(url):
         return "no"
 
 
-def allowed(c):
-    return not re.search(CFG["skipNames"], c[0], re.I) and not re.search(CFG["skipHosts"], urllib.parse.urlparse(c[3]).netloc, re.I) and not re.search(CFG["skipUrls"], c[3], re.I)
+def allowed(c, named=False):
+    return (named or not re.search(CFG["skipNames"], c[0], re.I)) and not re.search(CFG["skipHosts"], urllib.parse.urlparse(c[3]).netloc, re.I) and not re.search(CFG["skipUrls"], c[3], re.I)
 
 
 def gather(p):
-    found, missing = [], []
+    found, missing, picked = [], [], set()  # picked = chosen by name by a person: the name filter isn't for them
     if p.get("base"):
         found += channels(FREETV % p["base"])
     for lst in p.get("lists", []):  # a whole list that carries only official streams (TDTChannels), by its groups
@@ -129,8 +154,10 @@ def gather(p):
         for want in names:
             hits = [c for c in src if fold(c[0]) == fold(want)] or [c for c in src if fold(c[0]).startswith(fold(want))]
             hits = [c for c in hits if allowed(c)] or hits  # the broadcaster's own stream before a relay's
+            picked.update(c[3] for c in hits[:1] if allowed(c, named=True) or want in p.get("anyway", []))
             (found.append(hits[0]) if hits else missing.append(want))
-    return [c for c in found if allowed(c)], [c[0] for c in found if not allowed(c)], missing
+    ok = lambda c: allowed(c) or c[3] in picked
+    return [c for c in found if ok(c)], [c[0] for c in found if not ok(c)], missing
 
 
 def build(p):
@@ -174,6 +201,8 @@ def recent(p, name):
     """Silent now, but not gone: it played on a run in the last GRACE days, or the pack says to keep it."""
     if p.get("keep") and re.search(p["keep"], name, re.I):
         return True
+    if fold(name) in PARTTIME and any(fold(n) == fold(name) for names in p.get("take", {}).values() for n in names):
+        return True  # picked by name and not on all day
     if p["id"] not in SEEN:  # first run with this file: what the playlist has now played when it was built
         m3u = os.path.join(PACKS, p["id"] + ".m3u")
         if os.path.exists(m3u):
@@ -290,7 +319,7 @@ def playlist(p, keep, guide):
         print("⚠ %s: no category in packs.json's groups, General used: %s" % (p["id"], ", ".join(missing)))
     for name, head, extra, url in keep:
         head = re.sub(r'\sgroup-title="[^"]*"', "", head) + ' group-title="%s"' % tab.get(fold(name), "General")
-        lines += [head + "," + name] + extra + [url]
+        lines += [head + "," + shown(name, url)] + extra + [url]
     return "\n".join(lines) + "\n"
 
 
@@ -300,10 +329,11 @@ def built(p):
     for l in open(os.path.join(PACKS, p["id"] + ".m3u")).read().splitlines():
         if l.startswith("#EXTINF"):
             head, _, name = l.rpartition(",")
-            cur = (name, head, [])
+            cur, label = (clean(name), head, []), details(name)
         elif cur and l.startswith("#"):
             cur[2].append(l)
         elif cur and l:
+            LABEL[l] = label
             out.append(cur + (l,)); cur = None
     return out
 
