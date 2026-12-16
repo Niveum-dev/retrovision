@@ -379,7 +379,7 @@ def shelf():
         f = json.load(open(os.path.join(PACKS, p["id"] + ".json")))
         keep = built(p)
         out.append({"id": p["id"], "name": f["name"], "emoji": p["emoji"], "country": p.get("country", ""), "about": f["about"], "url": f["url"],
-                    "guide": f.get("guide", ""), "channels": len(keep), "top": [c[0].split(" · ")[0] for c in keep[:6]], "flag": CFG["site"] + "flags/" + p["id"] + ".png"})
+                    "guide": f.get("guide", ""), "channels": len(keep), "flag": CFG["site"] + "flags/" + p["id"] + ".png"})
     open(os.path.join(PACKS, "all.json"), "w").write(json.dumps({"packs": out}, ensure_ascii=False, indent=1) + "\n")
 
 
