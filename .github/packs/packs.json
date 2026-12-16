@@ -64,7 +64,41 @@
         "WAPA 2"
       ],
       "keep": "^WAPA|^WIPR",
-      "country": "PR"
+      "country": "PR",
+      "groups": {
+        "General": [
+          "Telemundo Puerto Rico",
+          "WAPA-TV",
+          "TeleOnce",
+          "WIPR-TV",
+          "Punto 2 · WKAQ 2.2",
+          "MAS TV · WXWZ 23.1",
+          "Boricua TV",
+          "CAtv"
+        ],
+        "Sports": [
+          "WAPA 2 · 4.2"
+        ],
+        "Entertainment": [
+          "Buena TV",
+          "WIMN-TV"
+        ],
+        "Music": [
+          "La-X",
+          "The Retro Channel"
+        ],
+        "Religious": [
+          "Candelita TV",
+          "CDM Internacional",
+          "Faro de Santidad TV",
+          "Master Video",
+          "Paraiso TV",
+          "Salvacion TV",
+          "Triunfo 96.9 FM",
+          "WCLO 50.1",
+          "WELU 8.1"
+        ]
+      }
     },
     {
       "id": "usa",
@@ -123,7 +157,37 @@
           "url": "https://dai.google.com/linear/hls/event/Sid4xiTQTkCT1SLu6rjUSQ/master.m3u8"
         }
       ],
-      "country": "US"
+      "country": "US",
+      "groups": {
+        "News": [
+          "CBS News 24/7",
+          "Bloomberg",
+          "Yahoo! Finance",
+          "CBS News Baltimore",
+          "Cheddar",
+          "Biz TV",
+          "Free Speech TV"
+        ],
+        "Kids": [
+          "PBS Kids",
+          "MeTV Toons"
+        ],
+        "General": [
+          "PBS",
+          "PBS KQED",
+          "America TeVe"
+        ],
+        "Entertainment": [
+          "Comet",
+          "Charge!",
+          "Court TV",
+          "Heartland"
+        ],
+        "Culture": [
+          "Create",
+          "World Channel"
+        ]
+      }
     },
     {
       "id": "mexico",
@@ -167,7 +231,34 @@
         "ADN Noticias": "ADN.Noticia.mx",
         "Azteca Uno +1": ""
       },
-      "country": "MX"
+      "country": "MX",
+      "groups": {
+        "General": [
+          "Azteca Uno +1",
+          "Imagen TV",
+          "Las Estrellas",
+          "Canal 6 Multimedios"
+        ],
+        "News": [
+          "ADN Noticias",
+          "TeleFormula",
+          "Canal del Congreso 45.1"
+        ],
+        "Culture": [
+          "Canal Once",
+          "Canal 22 Nacional"
+        ],
+        "Regional": [
+          "Multimedios Monterrey",
+          "Multimedios CDMX",
+          "TELE 10 Nayarit",
+          "Canal 44"
+        ],
+        "Entertainment": [
+          "Quiero TV",
+          "México Travel TV"
+        ]
+      }
     },
     {
       "id": "argentina",
@@ -215,7 +306,41 @@
         "El Trece": "Canal.13.de.Argentina.(El.Trece).ar"
       },
       "skip": "^América$",
-      "country": "AR"
+      "country": "AR",
+      "groups": {
+        "General": [
+          "El Trece",
+          "Net TV",
+          "Telemax",
+          "5tv"
+        ],
+        "News": [
+          "Canal 26",
+          "+Perfil"
+        ],
+        "Entertainment": [
+          "Caras TV",
+          "Canal 9 Link"
+        ],
+        "Religious": [
+          "Canal Orbe 21"
+        ],
+        "Regional": [
+          "Aire de Santa Fe",
+          "Canal 7 Neuquen",
+          "Canal 7 Jujuy",
+          "Canal 3 La Pampa",
+          "Canal 5 Santa Fe",
+          "Canal 4 Posadas",
+          "Canal 6 Posadas",
+          "Misiones Cuatro",
+          "Ciudad TV Resistencia",
+          "Catamarca TV",
+          "Canal 13 La Rioja",
+          "Canal 4 San Juan",
+          "TV Publica Fueguina"
+        ]
+      }
     },
     {
       "id": "spain",
@@ -273,7 +398,64 @@
         "El 33": "33.es",
         "La 8 Mediterráneo": ""
       },
-      "country": "ES"
+      "country": "ES",
+      "groups": {
+        "General": [
+          "La 1",
+          "La 1 (Catalunya)",
+          "La 1 (Canarias)",
+          "La 2",
+          "La 2 (Catalunya)",
+          "La 2 (Canarias)",
+          "TRECE",
+          "TVE Internacional Europe-Asia",
+          "El Toro TV"
+        ],
+        "News": [
+          "24h",
+          "3/24",
+          "El País",
+          "Negocios",
+          "3CatInfo",
+          "Canal Sur Noticias"
+        ],
+        "Kids": [
+          "clan",
+          "SX3",
+          "Infantil (Canal Extremadura)",
+          "TVG Infantil"
+        ],
+        "Sports": [
+          "tdp",
+          "Real Madrid TV",
+          "Esport3",
+          "Nautical Channel"
+        ],
+        "Regional": [
+          "Telemadrid HD",
+          "TV3Cat",
+          "ETB1",
+          "ETB2",
+          "Canal Sur Andalucia",
+          "A Punt",
+          "La 8 Mediterráneo",
+          "Televisión Canaria",
+          "Canal Extremadura",
+          "Bon Dia",
+          "El 33",
+          "Canal 4 Tenerife",
+          "Beteve"
+        ],
+        "Entertainment": [
+          "Divinity",
+          "Energy",
+          "Be Mad",
+          "BOM Cine",
+          "Squirrel",
+          "EnerGeek Retro HD",
+          "EnerGeek Fan HD"
+        ]
+      }
     },
     {
       "id": "chile",
@@ -300,7 +482,39 @@
         "TVN 3": "",
         "Chilevisión Deportes": ""
       },
-      "country": "CL"
+      "country": "CL",
+      "groups": {
+        "General": [
+          "Canal 13",
+          "Mega",
+          "Chilevisión",
+          "TVN 3",
+          "TV+",
+          "TV Chile",
+          "SoloTV"
+        ],
+        "News": [
+          "Chilevisión Noticias",
+          "24 horas",
+          "T13 en vivo",
+          "El Pingüino TV",
+          "Bio Bio TV"
+        ],
+        "Sports": [
+          "Chilevisión Deportes"
+        ],
+        "Culture": [
+          "UCV Televisión",
+          "13 Cultura"
+        ],
+        "Kids": [
+          "13 Kids"
+        ],
+        "Entertainment": [
+          "13 Realities",
+          "13 Teleseries"
+        ]
+      }
     },
     {
       "id": "news",
@@ -402,6 +616,32 @@
         "Africanews English": "Africanews",
         "Bloomberg TV+": "Bloomberg",
         "CBS News": "CBS News 24/7"
+      },
+      "groups": {
+        "Español": [
+          "DW Español",
+          "France 24 Español",
+          "RTVE 24h"
+        ],
+        "English": [
+          "DW",
+          "Al Jazeera",
+          "France 24",
+          "NHK World Japan",
+          "Bloomberg",
+          "ABC News Australia",
+          "CNA",
+          "CBS News 24/7",
+          "India Today",
+          "Scripps News",
+          "SABC News",
+          "Cheddar News",
+          "Yahoo! Finance",
+          "TRT World",
+          "Africanews",
+          "UN Web TV",
+          "Arirang TV"
+        ]
       }
     }
   ]

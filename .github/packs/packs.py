@@ -63,7 +63,7 @@ def channels(url):
         if line.startswith("#EXTINF"):
             head, _, name = line.rpartition(",")
             name, geo = name.strip(), regional(name.strip())
-            # our own order and no tabs: the lists we mix number and group their channels differently
+            # the lists we mix number and group their channels differently: ours are in packs.json (groups)
             cur = [clean(name), re.sub(r'\s(tvg-chno|group-title|tvg-country)="[^"]*"', "", head), []]
         elif cur and line.startswith("#EXT"):
             cur[2].append(line)
@@ -284,7 +284,12 @@ def put_guide(pid, xml):
 
 def playlist(p, keep, guide):
     lines = ["#EXTM3U" + (' url-tvg="%s%s.xml.gz"' % (CFG["site"], p["id"]) if guide else "")]
+    tab = {fold(n): g for g, names in p.get("groups", {}).items() for n in names}  # the guide's tabs: our own categories
+    missing = [c[0] for c in keep if fold(c[0]) not in tab]
+    if missing:
+        print("⚠ %s: no category in packs.json's groups, General used: %s" % (p["id"], ", ".join(missing)))
     for name, head, extra, url in keep:
+        head = re.sub(r'\sgroup-title="[^"]*"', "", head) + ' group-title="%s"' % tab.get(fold(name), "General")
         lines += [head + "," + name] + extra + [url]
     return "\n".join(lines) + "\n"
 
