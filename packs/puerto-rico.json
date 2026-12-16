@@ -2,19 +2,6 @@
   "retrotv_pack": 1,
   "name": "Puerto Rico",
   "emoji": "🇵🇷",
-  "about": "Free over-the-air channels from Puerto Rico, streamed by the stations themselves.",
-  "url": "https://iptv-org.github.io/iptv/countries/pr.m3u",
-  "edits": {
-    "add": [
-      {
-        "name": "Telemundo Puerto Rico",
-        "url": "https://nbculocallive.akamaized.net/hls/live/2037499/puertorico/stream1/master.m3u8",
-        "number": "",
-        "group": ""
-      }
-    ],
-    "names": {
-      "tvg-id:WKAQTV22.pr@HD": "Punto 2 · WKAQ 2.2"
-    }
-  }
+  "about": "Free channels from Puerto Rico, streamed by the stations themselves: Telemundo, Punto 2, TeleOnce, WIPR, WAPA's newscasts and the local stations.",
+  "url": "https://niveum-dev.github.io/retrovision/packs/puerto-rico.m3u"
 }

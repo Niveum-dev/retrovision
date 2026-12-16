@@ -1,0 +1,137 @@
+{
+ "packs": [
+  {
+   "id": "puerto-rico",
+   "name": "Puerto Rico",
+   "emoji": "🇵🇷",
+   "country": "PR",
+   "about": "Free channels from Puerto Rico, streamed by the stations themselves: Telemundo, Punto 2, TeleOnce, WIPR, WAPA's newscasts and the local stations.",
+   "url": "https://niveum-dev.github.io/retrovision/packs/puerto-rico.m3u",
+   "guide": "",
+   "channels": 22,
+   "top": [
+    "Telemundo Puerto Rico",
+    "WAPA-TV",
+    "TeleOnce",
+    "WIPR-TV",
+    "Punto 2",
+    "WAPA 2"
+   ],
+   "flag": "https://niveum-dev.github.io/retrovision/packs/flags/puerto-rico.png"
+  },
+  {
+   "id": "usa",
+   "name": "United States",
+   "emoji": "🇺🇸",
+   "country": "US",
+   "about": "Free channels from the United States that the networks stream themselves: CBS News 24/7, PBS, PBS Kids, Comet, Charge!, Court TV, MeTV Toons, Bloomberg and more.",
+   "url": "https://niveum-dev.github.io/retrovision/packs/usa.m3u",
+   "guide": "https://niveum-dev.github.io/retrovision/packs/usa.xml.gz",
+   "channels": 18,
+   "top": [
+    "CBS News 24/7",
+    "PBS Kids",
+    "PBS",
+    "PBS KQED",
+    "Comet",
+    "Charge!"
+   ],
+   "flag": "https://niveum-dev.github.io/retrovision/packs/flags/usa.png"
+  },
+  {
+   "id": "mexico",
+   "name": "México",
+   "emoji": "🇲🇽",
+   "country": "MX",
+   "about": "Free channels from Mexico: Azteca Uno, Imagen, ADN 40, Multimedios, Canal Once, Canal 22 and more. Las Estrellas only plays inside Mexico.",
+   "url": "https://niveum-dev.github.io/retrovision/packs/mexico.m3u",
+   "guide": "https://niveum-dev.github.io/retrovision/packs/mexico.xml.gz",
+   "channels": 15,
+   "top": [
+    "Azteca Uno +1",
+    "Imagen TV",
+    "Las Estrellas",
+    "ADN Noticias",
+    "Canal Once",
+    "Canal 22 Nacional"
+   ],
+   "flag": "https://niveum-dev.github.io/retrovision/packs/flags/mexico.png"
+  },
+  {
+   "id": "argentina",
+   "name": "Argentina",
+   "emoji": "🇦🇷",
+   "country": "AR",
+   "about": "Free channels from Argentina: El Trece, Net TV, Canal 26, Telemax, Caras TV and stations from all over the country.",
+   "url": "https://niveum-dev.github.io/retrovision/packs/argentina.m3u",
+   "guide": "https://niveum-dev.github.io/retrovision/packs/argentina.xml.gz",
+   "channels": 22,
+   "top": [
+    "El Trece",
+    "Net TV",
+    "Canal 26",
+    "Telemax",
+    "5tv",
+    "+Perfil"
+   ],
+   "flag": "https://niveum-dev.github.io/retrovision/packs/flags/argentina.png"
+  },
+  {
+   "id": "spain",
+   "name": "España",
+   "emoji": "🇪🇸",
+   "country": "ES",
+   "about": "Free channels from Spain: La 1, La 2, 24h, Clan, Teledeporte, Telemadrid, TV3, ETB, Canal Sur, Real Madrid TV and more. Some only play inside Spain.",
+   "url": "https://niveum-dev.github.io/retrovision/packs/spain.m3u",
+   "guide": "https://niveum-dev.github.io/retrovision/packs/spain.xml.gz",
+   "channels": 43,
+   "top": [
+    "La 1",
+    "La 1 (Catalunya)",
+    "La 1 (Canarias)",
+    "La 2",
+    "La 2 (Catalunya)",
+    "La 2 (Canarias)"
+   ],
+   "flag": "https://niveum-dev.github.io/retrovision/packs/flags/spain.png"
+  },
+  {
+   "id": "chile",
+   "name": "Chile",
+   "emoji": "🇨🇱",
+   "country": "CL",
+   "about": "Free channels from Chile: Mega, TVN 3, TV+, T13, Bio Bio TV and more. Canal 13, Chilevisión, 24 Horas and TV Chile only play inside Chile.",
+   "url": "https://niveum-dev.github.io/retrovision/packs/chile.m3u",
+   "guide": "https://niveum-dev.github.io/retrovision/packs/chile.xml.gz",
+   "channels": 18,
+   "top": [
+    "Canal 13",
+    "Mega",
+    "Chilevisión",
+    "Chilevisión Noticias",
+    "Chilevisión Deportes",
+    "24 horas"
+   ],
+   "flag": "https://niveum-dev.github.io/retrovision/packs/flags/chile.png"
+  },
+  {
+   "id": "news",
+   "name": "World news",
+   "emoji": "🌎",
+   "country": "",
+   "about": "Live news from around the world, in English and Spanish: DW, Al Jazeera, France 24, NHK World, ABC News Australia, CNA, Bloomberg, RTVE 24h and more. Plays in every country.",
+   "url": "https://niveum-dev.github.io/retrovision/packs/news.m3u",
+   "guide": "https://niveum-dev.github.io/retrovision/packs/news.xml.gz",
+   "channels": 20,
+   "top": [
+    "DW",
+    "DW Español",
+    "Al Jazeera",
+    "France 24",
+    "France 24 Español",
+    "NHK World Japan"
+   ],
+   "flag": "https://niveum-dev.github.io/retrovision/packs/flags/news.png"
+  }
+ ]
+}

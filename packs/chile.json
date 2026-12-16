@@ -2,6 +2,7 @@
   "retrotv_pack": 1,
   "name": "Chile",
   "emoji": "🇨🇱",
-  "about": "Free channels from Chile: Canal 13, Mega, TVN 3, TV+, T13 and more. Chilevisión, 24 Horas and TV Chile only play inside Chile.",
-  "url": "https://niveum-dev.github.io/retrovision/packs/chile.m3u"
+  "about": "Free channels from Chile: Mega, TVN 3, TV+, T13, Bio Bio TV and more. Canal 13, Chilevisión, 24 Horas and TV Chile only play inside Chile.",
+  "url": "https://niveum-dev.github.io/retrovision/packs/chile.m3u",
+  "guide": "https://niveum-dev.github.io/retrovision/packs/chile.xml.gz"
 }

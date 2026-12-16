@@ -1,0 +1,23 @@
+# Every day: new programme guides for the channel packs, and a new address for a channel whose old one died (when its
+# list has one). It never adds or removes a channel: that takes a person. Off: Actions → "Daily packs" → ⋯ → Disable.
+name: Daily packs
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/packs/packs.py --refresh
+        env:
+          PACKS_DIR: ${{ github.workspace }}/packs
+      - run: |
+          git add packs
+          git diff --cached --quiet && exit 0
+          git -c user.name="Daily packs" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Daily packs: guides and moved addresses"
+          git pull -q --rebase && git push -q

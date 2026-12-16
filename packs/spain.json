@@ -3,5 +3,6 @@
   "name": "España",
   "emoji": "🇪🇸",
   "about": "Free channels from Spain: La 1, La 2, 24h, Clan, Teledeporte, Telemadrid, TV3, ETB, Canal Sur, Real Madrid TV and more. Some only play inside Spain.",
-  "url": "https://niveum-dev.github.io/retrovision/packs/spain.m3u"
+  "url": "https://niveum-dev.github.io/retrovision/packs/spain.m3u",
+  "guide": "https://niveum-dev.github.io/retrovision/packs/spain.xml.gz"
 }

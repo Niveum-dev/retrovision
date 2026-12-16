@@ -1,0 +1,8 @@
+{
+  "retrotv_pack": 1,
+  "name": "Argentina",
+  "emoji": "🇦🇷",
+  "about": "Free channels from Argentina: El Trece, Net TV, Canal 26, Telemax, Caras TV and stations from all over the country.",
+  "url": "https://niveum-dev.github.io/retrovision/packs/argentina.m3u",
+  "guide": "https://niveum-dev.github.io/retrovision/packs/argentina.xml.gz"
+}

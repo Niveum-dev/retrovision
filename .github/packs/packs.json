@@ -1,0 +1,403 @@
+{
+  "about": "What each channel pack is made from. python3 tools/packs.py builds site/packs/ from this (docs/channel-packs.md).",
+  "site": "https://niveum-dev.github.io/retrovision/packs/",
+  "skipHosts": "pluto\\.tv|wurl\\.|amagi\\.|samsung|roku\\.com|plex\\.tv|tubi|xumo|vizio|playouts\\.now|rakuten|jmp2\\.uk|ottera\\.tv|bozztv|aynascope|^\\d+\\.\\d+\\.\\d+\\.\\d+",
+  "skipUrls": "xumo_|vizio|roku|samsung|pluto|\\.mpd",
+  "skipNames": "Music Channel|Disney|AXN|A&E|HBO|Cinemax|Comedy Central|Cinecanal|AMC|Paramount|Nick|Cartoon|Discovery|ESPN|TNT|Warner|Sony|Star Channel|Universal|MTV|FX|Radio|Botflix|Newsmax|America's Voice|RT Espa",
+  "packs": [
+    {
+      "id": "puerto-rico",
+      "emoji": "🇵🇷",
+      "name": "Puerto Rico",
+      "about": "Free channels from Puerto Rico, streamed by the stations themselves: Telemundo, Punto 2, TeleOnce, WIPR, WAPA's newscasts and the local stations.",
+      "take": {
+        "pr": [
+          "WAPA-TV 4.1",
+          "WAPA-TV 4.2",
+          "WIPR-TV 6.1",
+          "WKAQ-TV 2.2",
+          "TeleOnce",
+          "WXWZ-LD 23.1",
+          "Boricua TV",
+          "Buena TV",
+          "CAtv",
+          "La-X",
+          "The Retro Channel",
+          "WIMN-TV",
+          "Candelita TV",
+          "CDM Internacional",
+          "Faro de Santidad TV",
+          "Master Video",
+          "Paraiso TV",
+          "Salvacion TV",
+          "Triunfo 96.9 FM",
+          "WCLO 50.1",
+          "WELU 8.1"
+        ]
+      },
+      "add": [
+        {
+          "name": "Telemundo Puerto Rico",
+          "id": "WKAQTV21.pr@HD",
+          "logo": "https://i.imgur.com/TL6xy4y.png",
+          "url": "https://nbculocallive.akamaized.net/hls/live/2037499/puertorico/stream1/master.m3u8"
+        }
+      ],
+      "names": {
+        "WKAQ-TV 2.2": "Punto 2 · WKAQ 2.2",
+        "WAPA-TV 4.1": "WAPA-TV",
+        "WIPR-TV 6.1": "WIPR-TV",
+        "WAPA-TV 4.2": "WAPA 2 · 4.2",
+        "WXWZ-LD 23.1": "MAS TV · WXWZ 23.1"
+      },
+      "first": [
+        "Telemundo",
+        "WAPA-TV",
+        "TeleOnce",
+        "WIPR",
+        "Punto 2",
+        "WAPA 2"
+      ],
+      "keep": "^WAPA|^WIPR",
+      "country": "PR"
+    },
+    {
+      "id": "usa",
+      "emoji": "🇺🇸",
+      "name": "United States",
+      "about": "Free channels from the United States that the networks stream themselves: CBS News 24/7, PBS, PBS Kids, Comet, Charge!, Court TV, MeTV Toons, Bloomberg and more.",
+      "base": "usa",
+      "take": {
+        "us": [
+          "CBS News Baltimore",
+          "Comet",
+          "Charge!",
+          "MeTV Toons",
+          "PBS Kids",
+          "PBS",
+          "PBS KQED",
+          "Create",
+          "World Channel",
+          "Yahoo! Finance",
+          "Heartland",
+          "Free Speech TV"
+        ]
+      },
+      "first": [
+        "CBS News 24/7",
+        "PBS",
+        "PBS Kids",
+        "Comet",
+        "Charge",
+        "Court TV",
+        "MeTV Toons",
+        "Bloomberg",
+        "Yahoo",
+        "Create",
+        "World Channel",
+        "PBS KQED",
+        "CBS News Baltimore",
+        "Cheddar"
+      ],
+      "guide": [
+        "US2",
+        "PLEX1"
+      ],
+      "guideMap": {
+        "PBS KQED": "",
+        "Heartland": "",
+        "Yahoo! Finance": "plex.tv.Yahoo.Finance.plex",
+        "WeatherNation": "Weather.Nation.TV.HD.us2",
+        "CBS News 24/7": "plex.tv.CBS.News.24/7.plex"
+      },
+      "add": [
+        {
+          "name": "CBS News 24/7",
+          "id": "CBSNews.us",
+          "logo": "",
+          "url": "https://dai.google.com/linear/hls/event/Sid4xiTQTkCT1SLu6rjUSQ/master.m3u8"
+        }
+      ],
+      "country": "US"
+    },
+    {
+      "id": "mexico",
+      "emoji": "🇲🇽",
+      "name": "México",
+      "about": "Free channels from Mexico: Azteca Uno, Imagen, ADN 40, Multimedios, Canal Once, Canal 22 and more. Las Estrellas only plays inside Mexico.",
+      "base": "mexico",
+      "take": {
+        "mx": [
+          "Azteca Uno +1",
+          "Imagen TV",
+          "ADN 40",
+          "Multimedios Monterrey",
+          "Multimedios CDMX",
+          "Canal 22",
+          "Canal del Congreso",
+          "Canal 44"
+        ]
+      },
+      "first": [
+        "Azteca Uno",
+        "Imagen",
+        "Las Estrellas",
+        "ADN",
+        "Canal Once",
+        "Canal 22",
+        "Canal 6 Multimedios",
+        "Multimedios Monterrey",
+        "Multimedios CDMX",
+        "TeleFormula"
+      ],
+      "skip": "Alcarria",
+      "keep": "^Las Estrellas$",
+      "guide": [
+        "MX1"
+      ],
+      "guideMap": {
+        "Las Estrellas": "Canal.2.de.México.(Canal.Las.Estrellas.-.XEW).mx",
+        "Canal Once": "Canal.11.de.México.mx",
+        "Canal 22 Nacional": "Canal.22.de.México.mx",
+        "ADN Noticias": "ADN.Noticia.mx",
+        "Azteca Uno +1": ""
+      },
+      "country": "MX"
+    },
+    {
+      "id": "argentina",
+      "emoji": "🇦🇷",
+      "name": "Argentina",
+      "about": "Free channels from Argentina: El Trece, Net TV, Canal 26, Telemax, Caras TV and stations from all over the country.",
+      "base": "argentina",
+      "take": {
+        "ar": [
+          "Aire de Santa Fe",
+          "Canal Orbe 21",
+          "5tv",
+          "Caras TV",
+          "Canal 9 Link",
+          "Canal 10 Mar del Plata",
+          "Telefe Tucuman",
+          "Canal 7 Neuquen",
+          "Canal 7 Jujuy",
+          "Canal 3 La Pampa",
+          "Canal 5 Santa Fe",
+          "Canal 4 Posadas",
+          "Canal 6 Posadas",
+          "Misiones Cuatro",
+          "Ciudad TV Resistencia",
+          "Catamarca TV",
+          "Canal 13 La Rioja",
+          "Canal 4 San Juan",
+          "TV Publica Fueguina",
+          "Canal Luz"
+        ]
+      },
+      "first": [
+        "El Trece",
+        "Net TV",
+        "Canal 26",
+        "Telemax",
+        "5tv",
+        "+Perfil",
+        "Caras"
+      ],
+      "guide": [
+        "AR1"
+      ],
+      "guideMap": {
+        "El Trece": "Canal.13.de.Argentina.(El.Trece).ar"
+      },
+      "skip": "^América$",
+      "country": "AR"
+    },
+    {
+      "id": "spain",
+      "emoji": "🇪🇸",
+      "name": "España",
+      "about": "Free channels from Spain: La 1, La 2, 24h, Clan, Teledeporte, Telemadrid, TV3, ETB, Canal Sur, Real Madrid TV and more. Some only play inside Spain.",
+      "base": "spain",
+      "lists": [
+        {
+          "url": "https://www.tdtchannels.com/lists/tv.m3u8",
+          "groups": [
+            "Generalistas",
+            "Informativos",
+            "Deportivos",
+            "Infantiles"
+          ]
+        }
+      ],
+      "take": {
+        "es": [
+          "Telemadrid HD",
+          "Trece (Spain)",
+          "Canal Sur Andalucia",
+          "Canal Sur Noticias",
+          "A Punt",
+          "Beteve",
+          "TVG Infantil"
+        ]
+      },
+      "first": [
+        "La 1",
+        "La 2",
+        "24h",
+        "clan",
+        "tdp",
+        "Telemadrid",
+        "TV3Cat",
+        "3/24",
+        "ETB1",
+        "Teledeporte",
+        "Real Madrid TV",
+        "ETB2",
+        "Canal Sur Andalucia",
+        "A Punt",
+        "Trece"
+      ],
+      "skip": "RNE para todos|^RNE|^Radio |GEO CAT$| EN$| SD$|^Squirrel2$|^Futsalmafer|^Horse TV|^Vinx",
+      "guide": [
+        "ES1",
+        "https://www.tdtchannels.com/epg/TV.xml.gz"
+      ],
+      "guideMap": {
+        "24h": "Canal.24.horas.es",
+        "Canal Extremadura": "Canal.Extremadura.TV.es",
+        "El 33": "33.es",
+        "La 8 Mediterráneo": ""
+      },
+      "country": "ES"
+    },
+    {
+      "id": "chile",
+      "emoji": "🇨🇱",
+      "name": "Chile",
+      "about": "Free channels from Chile: Mega, TVN 3, TV+, T13, Bio Bio TV and more. Canal 13, Chilevisión, 24 Horas and TV Chile only play inside Chile.",
+      "base": "chile",
+      "take": {},
+      "first": [
+        "Canal 13",
+        "Mega",
+        "Chilevisión",
+        "24 horas",
+        "TVN 3",
+        "TV+",
+        "T13"
+      ],
+      "keep": "^Chilevisión|^24 horas$",
+      "guide": [
+        "CL1"
+      ],
+      "guideMap": {
+        "Canal 13": "Canal.13.de.Chile.cl",
+        "TVN 3": "",
+        "Chilevisión Deportes": ""
+      },
+      "country": "CL"
+    },
+    {
+      "id": "news",
+      "emoji": "🌎",
+      "name": "World news",
+      "about": "Live news from around the world, in English and Spanish: DW, Al Jazeera, France 24, NHK World, ABC News Australia, CNA, Bloomberg, RTVE 24h and more. Plays in every country.",
+      "base": "zz_news_en",
+      "lists": [],
+      "take": {
+        "au": [
+          "ABC News (Australia)"
+        ],
+        "sg": [
+          "CNA (Singapore)"
+        ],
+        "int": [
+          "Africanews English",
+          "UN Web TV"
+        ],
+        "kr": [
+          "Arirang TV"
+        ]
+      },
+      "add": [
+        {
+          "name": "DW Español",
+          "id": "DWEspanol.de",
+          "logo": "https://i.imgur.com/8MRNFb9.png",
+          "url": "https://dwamdstream104.akamaized.net/hls/live/2015530/dwstream104/index.m3u8"
+        },
+        {
+          "name": "France 24",
+          "id": "France24English.fr",
+          "logo": "https://i.imgur.com/u8N6uoj.png",
+          "url": "https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_5000.m3u8"
+        },
+        {
+          "name": "France 24 Español",
+          "id": "France24Espanol.fr",
+          "logo": "https://i.imgur.com/u8N6uoj.png",
+          "url": "https://live.france24.com/hls/live/2037220-b/F24_ES_HI_HLS/master_5000.m3u8"
+        },
+        {
+          "name": "NHK World Japan",
+          "id": "NHKWorldJapan.jp",
+          "logo": "",
+          "url": "https://media-tyo.hls.nhkworld.jp/hls/w/live/master.m3u8"
+        },
+        {
+          "name": "TRT World",
+          "id": "TRTWorld.tr",
+          "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/TRT_World.svg/960px-TRT_World.svg.png",
+          "url": "https://tv-trtworld.medya.trt.com.tr/master.m3u8"
+        },
+        {
+          "name": "RTVE 24h",
+          "id": "24h.es",
+          "logo": "",
+          "url": "https://rtvelivestream.rtve.es/rtvesec/24h/24h_main_dvr.m3u8"
+        }
+      ],
+      "first": [
+        "DW",
+        "Al Jazeera",
+        "France 24",
+        "ABC News Live",
+        "NHK World",
+        "Bloomberg",
+        "ABC News",
+        "CNA",
+        "RTVE 24h"
+      ],
+      "guide": [
+        "ALJAZEERA1",
+        "US2",
+        "PLEX1",
+        "ES1",
+        "AR1"
+      ],
+      "guideMap": {
+        "RTVE 24h": "Canal.24.horas.es",
+        "DW Español": "Canal.DW.(Latinoamérica).ar",
+        "NHK World Japan": "NHK.World.TV.us2",
+        "Al Jazeera": "AlJazeera.English.net",
+        "DW": "",
+        "France 24": "plex.tv.FRANCE.24.plex",
+        "Bloomberg": "plex.tv.Bloomberg.TV.plex",
+        "ABC News Australia": "",
+        "CNA": "",
+        "Africanews": "",
+        "Cheddar News": "Cheddar.us2",
+        "CBS News 24/7": "plex.tv.CBS.News.24/7.plex"
+      },
+      "everywhere": true,
+      "skip": "^Russia Today|^BBC|^Global News|^Fox Weather|^Bloomberg Television",
+      "names": {
+        "ABC News (Australia)": "ABC News Australia",
+        "CNA (Singapore)": "CNA",
+        "Africanews English": "Africanews",
+        "Bloomberg TV+": "Bloomberg",
+        "CBS News": "CBS News 24/7"
+      }
+    }
+  ]
+}

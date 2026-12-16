@@ -3,5 +3,6 @@
   "name": "México",
   "emoji": "🇲🇽",
   "about": "Free channels from Mexico: Azteca Uno, Imagen, ADN 40, Multimedios, Canal Once, Canal 22 and more. Las Estrellas only plays inside Mexico.",
-  "url": "https://niveum-dev.github.io/retrovision/packs/mexico.m3u"
+  "url": "https://niveum-dev.github.io/retrovision/packs/mexico.m3u",
+  "guide": "https://niveum-dev.github.io/retrovision/packs/mexico.xml.gz"
 }

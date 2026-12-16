@@ -7,6 +7,7 @@
 <meta name="description" content="Free channel lists you can add to Retrovision with one tap.">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
+<style>.flagrow{display:flex;align-items:center;gap:14px}.flagrow img{border-radius:6px;flex:none}.flagrow h2{margin:0}.flagrow span{margin-left:auto;opacity:.65;white-space:nowrap}</style>
 </head>
 <body>
 <main>
@@ -16,7 +17,7 @@
   <p class="lead">Lists of channels their broadcasters stream for free. Retrovision asks before adding anything.</p>
   <div id="packs"></div>
   <div class="note dim">
-    <p><b>On a TV?</b> Add the pack on your phone, then hold a channel → <b>📺 Send to TV</b>. The TV adds the pack too (LG, Android TV, Fire TV).</p>
+    <p><b>On a TV?</b> Add the pack on your phone, then hold a channel → <b>📺 Send to TV</b>. The TV adds the pack too (LG, Android TV, Fire TV). Newer versions also have them on the TV itself: Settings → Sources → <b>Free TV</b>.</p>
     <p><b>Typing it in?</b> <b>Copy link</b> gives the playlist address for Settings → Sources → Playlist link.</p>
     <p>We list the channels, never the video. A broadcaster who wants a channel removed can write to <a href="mailto:niveum.dev@gmail.com">niveum.dev@gmail.com</a>; we take it down the same day.</p>
   </div>
@@ -24,26 +25,24 @@
 </main>
 <div id="toast"></div>
 <script>
-  // Each pack = a file in packs/ ({name, about, url, guide?, edits?}). The button opens Retrovision with
-  // retrotv://add?pack=<that file>, so a fix to the file (a dead stream, a new channel) reaches new adds with no app update.
-  // The list of packs is packs/index.json (docs/channel-packs.md: how to add, update or remove one).
+  // packs/all.json = every pack (tools/packs.py writes it; docs/channel-packs.md). The button opens Retrovision with
+  // retrotv://add?pack=<the pack's own file>, so a fix to the file reaches new adds with no app update.
   var box = document.getElementById("packs");
   function toast(t) { var e = document.getElementById("toast"); e.textContent = t; e.style.display = "block"; setTimeout(function () { e.style.display = "none"; }, 2000); }
-  fetch("packs/index.json").then(function (r) { return r.json(); }).then(function (ids) { ids.forEach(function (id, i) {
-    var file = new URL("packs/" + id + ".json", location.href).href;
-    var el = document.createElement("section"); el.className = "pack"; box.appendChild(el);  // kept in the index's order
-    fetch(file).then(function (r) { return r.json(); }).then(function (p) {
-      var extra = p.edits && p.edits.add && p.edits.add.length ? " Plus " + p.edits.add.map(function (a) { return a.name; }).join(", ") + "." : "";
-      el.innerHTML = "<h2></h2><p></p><div class='row'><a class='btn go'>+ Add to Retrovision</a><button class='btn'>Copy link</button></div>";
-      el.querySelector("h2").textContent = (p.emoji ? p.emoji + "  " : "") + p.name;
-      el.querySelector("p").textContent = (p.about || "") + extra;
-      el.querySelector("a").href = "retrotv://add?pack=" + encodeURIComponent(file);
-      el.querySelector("button").onclick = function () {
-        (navigator.clipboard ? navigator.clipboard.writeText(p.url) : Promise.reject()).then(function () { toast("Playlist link copied"); },
-          function () { prompt("Playlist URL", p.url); });
-      };
-    });
-  }); });
+  fetch("packs/all.json").then(function (r) { return r.json(); }).then(function (o) { o.packs.forEach(function (p) {
+    var file = new URL("packs/" + p.id + ".json", location.href).href;
+    var el = document.createElement("section"); el.className = "pack"; box.appendChild(el);
+    el.innerHTML = "<div class='flagrow'><img width='64' height='40' alt=''><h2></h2><span></span></div><p></p><div class='row'><a class='btn go'>+ Add to Retrovision</a><button class='btn'>Copy link</button></div>";
+    el.querySelector("img").src = "packs/flags/" + p.id + ".png";
+    el.querySelector("h2").textContent = p.name;
+    el.querySelector("span").textContent = p.channels + " channels";
+    el.querySelector("p").textContent = p.about;
+    el.querySelector("a").href = "retrotv://add?pack=" + encodeURIComponent(file);
+    el.querySelector("button").onclick = function () {
+      (navigator.clipboard ? navigator.clipboard.writeText(p.url) : Promise.reject()).then(function () { toast("Playlist link copied"); },
+        function () { prompt("Playlist URL", p.url); });
+    };
+  }); }).catch(function () { box.textContent = "The list didn't load. Try again in a moment."; });
 </script>
 </body>
 </html>

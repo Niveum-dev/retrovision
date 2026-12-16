@@ -1,0 +1,8 @@
+{
+  "retrotv_pack": 1,
+  "name": "World news",
+  "emoji": "🌎",
+  "about": "Live news from around the world, in English and Spanish: DW, Al Jazeera, France 24, NHK World, ABC News Australia, CNA, Bloomberg, RTVE 24h and more. Plays in every country.",
+  "url": "https://niveum-dev.github.io/retrovision/packs/news.m3u",
+  "guide": "https://niveum-dev.github.io/retrovision/packs/news.xml.gz"
+}
