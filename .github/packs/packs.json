@@ -59,7 +59,8 @@
         "WAPA-TV 4.1": "WAPA-TV",
         "WAPA-TV 4.2": "WAPA 2 · 4.2",
         "WXWZ-LD 23.1": "MAS TV · WXWZ 23.1",
-        "EBN Television WIDP": "EBN Television"
+        "EBN Television WIDP": "EBN Television",
+        "WELU 8.1": "WELU"
       },
       "first": [
         "Telemundo",
@@ -118,7 +119,20 @@
       },
       "anyway": [
         "DeFiance Media"
-      ]
+      ],
+      "numbers": {
+        "Telemundo Puerto Rico": "2.1",
+        "WAPA-TV": "4.1",
+        "WIPR-TV": "6.1",
+        "TeleOnce": "11.1",
+        "WIMN-TV": "20.1",
+        "WELU": "34.1",
+        "EBN Television": "46.1",
+        "Punto 2 · WKAQ 2.2": "2.2",
+        "MAS TV · WXWZ 23.1": "23.1",
+        "WCLO 50.1": "50.1",
+        "WAPA 2 · 4.2": "4.2"
+      }
     },
     {
       "id": "usa",
@@ -278,6 +292,18 @@
           "Quiero TV",
           "México Travel TV"
         ]
+      },
+      "numbers": {
+        "ADN Noticias": "1.2",
+        "Las Estrellas": "2.1",
+        "Imagen TV": "3.1",
+        "Canal 6 Multimedios": "6.1",
+        "Multimedios Monterrey": "6.1",
+        "Multimedios CDMX": "6.1",
+        "Canal Once": "11.1",
+        "Azteca Uno +1": "1.1",
+        "Canal 22 Nacional": "22.1",
+        "Canal del Congreso 45.1": "45.1"
       }
     },
     {
@@ -360,6 +386,20 @@
           "Canal 4 San Juan",
           "TV Publica Fueguina"
         ]
+      },
+      "numbers": {
+        "El Trece": "13",
+        "Canal 9 Link": "9",
+        "Canal 7 Neuquen": "7",
+        "Canal 7 Jujuy": "7",
+        "Canal 3 La Pampa": "3",
+        "Canal 5 Santa Fe": "5",
+        "Canal 4 Posadas": "4",
+        "Canal 6 Posadas": "6",
+        "Canal 13 La Rioja": "13",
+        "Canal 4 San Juan": "4",
+        "Canal Orbe 21": "21",
+        "Canal 26": "26"
       }
     },
     {
@@ -475,6 +515,14 @@
           "EnerGeek Retro HD",
           "EnerGeek Fan HD"
         ]
+      },
+      "numbers": {
+        "La 1": "1",
+        "La 2": "2",
+        "La 1 (Catalunya)": "1",
+        "La 1 (Canarias)": "1",
+        "La 2 (Catalunya)": "2",
+        "La 2 (Canarias)": "2"
       }
     },
     {
@@ -534,6 +582,11 @@
           "13 Realities",
           "13 Teleseries"
         ]
+      },
+      "numbers": {
+        "Canal 13": "13",
+        "Mega": "9",
+        "Chilevisión": "11"
       }
     },
     {

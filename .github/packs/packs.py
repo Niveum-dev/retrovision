@@ -317,10 +317,34 @@ def playlist(p, keep, guide):
     missing = [c[0] for c in keep if fold(c[0]) not in tab]
     if missing:
         print("⚠ %s: no category in packs.json's groups, General used: %s" % (p["id"], ", ".join(missing)))
-    for name, head, extra, url in keep:
-        head = re.sub(r'\sgroup-title="[^"]*"', "", head) + ' group-title="%s"' % tab.get(fold(name), "General")
+    rename = p.get("names", {})  # also on the daily refresh, which reads the names back from the playlist
+    keep = numbered(p, [(rename.get(c[0], c[0]),) + tuple(c[1:]) for c in keep])
+    for name, head, extra, url, num in keep:
+        head = re.sub(r'\s(group-title|tvg-chno)="[^"]*"', "", head) + (' tvg-chno="%s"' % num if num else "") + ' group-title="%s"' % tab.get(fold(name), "General")
         lines += [head + "," + shown(name, url)] + extra + [url]
     return "\n".join(lines) + "\n"
+
+
+def numbered(p, keep):
+    """The number each channel has in its own country (feedback 2026-12-16: "channel packs should have the channel
+    number they have in their respective countries"): packs.json "numbers" {name as shown: "4.1"}, exact names (a
+    prefix gave Chilevisión's news and sports channels its 11); the rest, internet-only channels with no number on the air,
+    get a block from "rest" (100) in the lists' order. Sorted by number, as the apps do. No "numbers" = as before."""
+    nums = p.get("numbers")
+    if not nums:
+        return [c + ("",) for c in keep]
+    keys = sorted(((fold(k), v) for k, v in nums.items()), key=lambda kv: -len(kv[0]))
+    out, nxt = [], int(p.get("rest", 100))
+    for c in keep:
+        n = next((v for k, v in keys if fold(c[0]) == k), None)
+        if n is None:
+            n, nxt = str(nxt), nxt + 1
+        out.append(c + (n,))
+    unused = [k for k in nums if not any(fold(c[0]) == fold(k) for c in keep)]
+    if unused:
+        print("⚠ %s: numbers for channels not in the pack: %s" % (p["id"], ", ".join(unused)))
+    key = lambda c: tuple(int(x) for x in c[4].split("."))
+    return sorted(out, key=key)
 
 
 def built(p):
