@@ -14,7 +14,6 @@
         "pr": [
           "WAPA-TV 4.1",
           "WAPA-TV 4.2",
-          "WIPR-TV 6.1",
           "WKAQ-TV 2.2",
           "TeleOnce",
           "WXWZ-LD 23.1",
@@ -41,12 +40,18 @@
           "id": "WKAQTV21.pr@HD",
           "logo": "https://i.imgur.com/TL6xy4y.png",
           "url": "https://nbculocallive.akamaized.net/hls/live/2037499/puertorico/stream1/master.m3u8"
+        },
+        {
+          "name": "WIPR-TV",
+          "id": "WIPRTV61.pr@HD",
+          "logo": "https://i.imgur.com/MGJaxFO.png",
+          "url": "http://streamwipr.pr/hls/stream/index.m3u8",
+          "why": "http: its https leaves out part of the certificate, which Android and Python refuse"
         }
       ],
       "names": {
         "WKAQ-TV 2.2": "Punto 2 · WKAQ 2.2",
         "WAPA-TV 4.1": "WAPA-TV",
-        "WIPR-TV 6.1": "WIPR-TV",
         "WAPA-TV 4.2": "WAPA 2 · 4.2",
         "WXWZ-LD 23.1": "MAS TV · WXWZ 23.1"
       },
