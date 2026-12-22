@@ -14,10 +14,10 @@
 <nav><a class="brand" href="./"><img src="icon.png" width="34" height="34" alt="">RETROVISION</a><a href="packs.html" class="on">Packs</a><a href="support.html">Help</a><a href="privacy.html">Privacy</a></nav>
   <div class="eb">Channel packs</div>
   <h1>Free channels, one tap.</h1>
-  <p class="lead">Lists of channels their broadcasters stream for free. Retrovision asks before adding anything.</p>
+  <p class="lead">Lists of channels their broadcasters stream for free. Retrovision asks before adding anything. Your first pack is free in the app; more packs come with Retrovision Plus.</p>
   <div id="packs"></div>
   <div class="note dim">
-    <p><b>On a TV?</b> Add the pack on your phone, then hold a channel → <b>📺 Send to TV</b>. The TV adds the pack too (LG, Android TV, Fire TV). </p>
+    <p><b>On a TV?</b> Add the pack on your phone, then open it in Settings → Sources and press <b>Put on a TV</b>. It's free: the TV adds the pack and plays it (LG, Android TV, Fire TV). </p>
     <p><b>Typing it in?</b> <b>Copy link</b> gives the playlist address for Settings → Sources → Playlist link.</p>
     <p>We list the channels, never the video. A broadcaster who wants a channel removed can write to <a href="mailto:niveum.dev@gmail.com">niveum.dev@gmail.com</a>; we take it down the same day.</p>
   </div>
@@ -31,18 +31,22 @@
   function toast(t) { var e = document.getElementById("toast"); e.textContent = t; e.style.display = "block"; setTimeout(function () { e.style.display = "none"; }, 2000); }
   fetch("packs/all.json").then(function (r) { return r.json(); }).then(function (o) { o.packs.forEach(function (p) {
     var file = new URL("packs/" + p.id + ".json", location.href).href;
-    var el = document.createElement("section"); el.className = "pack"; box.appendChild(el);
-    el.innerHTML = "<div class='flagrow'><img width='64' height='40' alt=''><h2></h2><span></span></div><p></p><div class='row'><a class='btn go'>+ Add to Retrovision</a><button class='btn'>Copy link</button></div>";
+    var el = document.createElement("section"); el.className = "pack"; el.id = p.id; box.appendChild(el);
+    el.innerHTML = "<div class='flagrow'><img width='64' height='40' alt=''><h2></h2><span></span></div><p></p><div class='row'><a class='btn go'>+ Add to Retrovision</a><button class='btn'>Share</button></div>";
     el.querySelector("img").src = "packs/flags/" + p.id + ".png";
     el.querySelector("h2").textContent = p.name;
     el.querySelector("span").textContent = p.channels + " channels";
     el.querySelector("p").textContent = p.about;
     el.querySelector("a").href = "retrotv://add?pack=" + encodeURIComponent(file);
     el.querySelector("button").onclick = function () {
-      (navigator.clipboard ? navigator.clipboard.writeText(p.url) : Promise.reject()).then(function () { toast("Playlist link copied"); },
-        function () { prompt("Playlist URL", p.url); });
+      var page = new URL("packs.html#" + p.id, location.href).href;  // the pack's page, not the raw playlist
+      if (navigator.share) { navigator.share({ title: p.name + " on Retrovision", url: page }).catch(function () {}); return; }
+      (navigator.clipboard ? navigator.clipboard.writeText(page) : Promise.reject()).then(function () { toast("Link copied"); },
+        function () { prompt("Link", page); });
     };
-  }); }).catch(function () { box.textContent = "The list didn't load. Try again in a moment."; });
+  });
+    var at = location.hash && document.getElementById(location.hash.slice(1)); if (at) at.scrollIntoView();  // a shared pack's link
+  }).catch(function () { box.textContent = "The list didn't load. Try again in a moment."; });
 </script>
 </body>
 </html>
