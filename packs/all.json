@@ -7,7 +7,7 @@
    "country": "PR",
    "about": "Free channels from Puerto Rico, streamed by the stations themselves: Telemundo, Punto 2, TeleOnce, WIPR, WAPA's newscasts and the local stations.",
    "url": "https://niveum-dev.github.io/retrovision/packs/puerto-rico.m3u",
-   "guide": "",
+   "guide": "https://niveum-dev.github.io/retrovision/packs/puerto-rico.xml.gz",
    "channels": 27,
    "flag": "https://niveum-dev.github.io/retrovision/packs/flags/puerto-rico.png"
   },

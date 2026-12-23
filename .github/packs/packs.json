@@ -9,6 +9,18 @@
       "id": "puerto-rico",
       "emoji": "🇵🇷",
       "name": "Puerto Rico",
+      "guide": [
+        "US_LOCALS1"
+      ],
+      "guideMap": {
+        "Telemundo Puerto Rico": "WKAQ-DT.us_locals1",
+        "WAPA-TV": "WAPA-DT.us_locals1",
+        "WIPR-TV": "WIPR-DT.us_locals1",
+        "TeleOnce": "WLII-DT.us_locals1"
+      },
+      "guideOnly": {
+        "WAPA-TV": "Noticentro"
+      },
       "about": "Free channels from Puerto Rico, streamed by the stations themselves: Telemundo, Punto 2, TeleOnce, WIPR, WAPA's newscasts and the local stations.",
       "take": {
         "pr": [

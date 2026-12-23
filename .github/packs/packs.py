@@ -232,9 +232,12 @@ def guide_file(url):
             text = (gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw).decode("utf8", "ignore")
         except Exception as e:
             print("    guide %s: %s" % (url.rsplit("/", 1)[-1], e)); _guides[url] = {}; return {}
+        # one file for every local station in the US is half a gigabyte: only the stations named in a guideMap are kept
+        named = {v for p in CFG["packs"] for v in p.get("guideMap", {}).values()} if "US_LOCALS" in url else None
         progs = {}
         for m in re.finditer(r'<programme\b[^>]*\bchannel="([^"]+)"[^>]*>.*?</programme>', text, re.S):
-            progs.setdefault(m.group(1), []).append(m.group(0))
+            if named is None or m.group(1) in named:
+                progs.setdefault(m.group(1), []).append(m.group(0))
         names = {}
         for cid, body in re.findall(r'<channel id="([^"]+)"[^>]*>(.*?)</channel>', text, re.S):
             if cid in progs:
@@ -284,6 +287,8 @@ def build_guide(p, keep):
             g = guide_file(f)
             hit = next((v for v in g.values() if v[0] == pins[name]), None) if name in pins else g.get(gnorm(name)) or g.get(gnorm(tid))
             rows = [x for x in hit[1] if (re.search(r'stop="(\d{14})', x) or [0, ""])[1] > lo] if hit else []
+            only = p.get("guideOnly", {}).get(name)  # its free stream carries just these shows (WAPA: the newscasts, refused the rest of the day)
+            rows = [x for x in rows if not only or re.search(only, "".join(re.findall(r"<title[^>]*>([^<]*)", x)))]
             if rows:
                 break
             hit = None
