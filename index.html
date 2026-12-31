@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Retrovision · your Plex as retro cable TV</title>
-<meta name="description" content="Retrovision turns your Plex or Jellyfin library into retro cable channels, with a channel guide and CRT look. For LG TVs, Android TV, Fire TV, Android and iPhone.">
+<meta name="description" content="Retrovision turns your Plex or Jellyfin library into retro cable channels, with a channel guide and CRT look. For Android phones, tablets and TVs.">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="demo.css">
 </head>
 <body>
 <main>
@@ -14,23 +15,53 @@
 <div class="eb">Retro channels for Plex &amp; Jellyfin</div>
 <h1>Your library, on the air.</h1>
 <p class="lead">Retrovision turns your Plex or Jellyfin shows and movies into cable channels that are always on. Nothing to choose: flip through them like it's 1995.</p>
-<div class="tv"><div class="osd">CH 04<span>NOW · SATURDAY MORNING CARTOONS</span></div></div>
+<!-- when the Play page opens: <p class="get"><a href="https://play.google.com/store/apps/details?id=app.retrovision"><img src="google-play.png" width="202" height="60" alt="Get it on Google Play"></a></p> and "On Google Play now, for" below -->
+<p class="get"><span class="soon">Coming soon to Google Play</span></p>
+<p class="try"><b>This is the app. Try it.</b> <span id="say" aria-live="polite">Pick a channel from the list.</span></p>
+<section class="demo open crt" id="tv" aria-label="The app, working, with eight example channels">
+  <div class="scr" id="screen">
+    <video id="vid" muted playsinline loop preload="auto" poster="tv/02.jpg" aria-hidden="true"></video>
+    <canvas id="snow" width="160" height="90" aria-hidden="true"></canvas>
+    <div class="lines" aria-hidden="true"></div><div class="glass" aria-hidden="true"></div>
+    <canvas id="vhs" width="320" height="180" aria-hidden="true"></canvas>
+    <div class="ban" id="ban"></div><div class="tm" id="tm" aria-hidden="true"></div><div class="sp" aria-hidden="true">PLAY ▶<br>SP</div>
+    <div class="off" id="off" aria-hidden="true"><s></s></div>
+  </div>
+  <div class="app"><div class="ptop"><button id="src" aria-expanded="false">▾ PLEX</button><span id="clk"></span></div><div class="list" id="list"></div></div>
+</section>
+<div class="keys">
+  <div class="pair"><button id="dn" aria-label="Channel down">CH ▼</button><button id="up" aria-label="Channel up">CH ▲</button></div>
+  <button id="chs" class="one">Channel list</button>
+  <div class="seg" role="group" aria-label="Filter"><button data-l="off">Off</button><button data-l="crt">CRT</button><button data-l="vhs">VHS</button></div>
+  <button id="pw" class="one" aria-label="Turn it off">⏻</button>
+</div>
+<h2 id="sources">Works with what you have</h2>
+<p>Plex, Jellyfin, a playlist or your own channel server. <b class="go">Tap one to see it connect.</b></p>
+<section class="demo add" id="add" aria-label="The app's Sources screen, working">
+  <div class="srcl"><div class="ptop"><span>SOURCES</span></div><p class="hint">Where your channels come from.</p><div id="kinds"></div></div>
+  <div class="tunein" id="tunein" aria-live="polite"></div>
+</section>
 <h2>How it works</h2>
 <div class="grid">
   <div class="card"><h3>1 · Sign in</h3><p>Sign in to Plex or Jellyfin. No server setup, nothing to install on your computer.</p></div>
   <div class="card"><h3>2 · Channels appear</h3><p>Networks, genres, kids, movies, and a channel for each long-running show, made from your own library.</p></div>
   <div class="card"><h3>3 · Flip</h3><p>Every channel is mid-show when you tune in, the way TV used to be. A guide shows what's on and next.</p></div>
 </div>
+<h2>What's on, right now</h2>
+<p>The guide, for your own shows. Tap a channel to watch it above.</p>
+<div class="gd" id="grid"></div>
 <h2>Also on the dial</h2>
 <div class="grid">
-  <div class="card"><h3>Free classics</h3><p>Six channels of public-domain films, on as soon as you open the app.</p></div>
-  <div class="card"><h3>Playlists</h3><p>Add a channel list (.m3u) from a broadcaster or your own server, or a <a href="packs.html">channel pack</a>.</p></div>
   <div class="card"><h3>The look</h3><p>CRT scan lines, VHS grain, a channel banner, and a TV that switches off with a glowing dot.</p></div>
+  <div class="card"><h3>For the family</h3><p>Parental controls with a PIN: Kids, Family, and your own say on every show.</p></div>
+  <div class="card"><h3>At home and away</h3><p>Your library plays away from home too, when your Plex or Jellyfin server can be reached.</p></div>
 </div>
 <h2>Where it runs</h2>
-<p>LG TVs (webOS), Android TV and Google TV, Fire TV, Android phones and tablets, and iPhone. Coming soon to the stores.</p>
+<p>Android phones and tablets, Android TV and Google TV. Coming soon to Google Play; iPhone after that.</p>
 <footer>Retrovision doesn't sell or host any channels or video. It plays what you already have, plus public-domain classics.
+The shows in the example are invented; its pictures are from Gulliver's Travels (1939, public domain). Plex, Jellyfin, Tunarr and ErsatzTV belong to their owners; Retrovision is not affiliated with them. Google Play and the Google Play logo are trademarks of Google LLC.
 · <a href="privacy.html">Privacy</a> · <a href="support.html">Help</a></footer>
 </main>
+<script src="demo.js"></script>
 </body>
 </html>
